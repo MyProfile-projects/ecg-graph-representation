@@ -1,0 +1,24 @@
+NUMBERS OF THE PAPER (recomputed)
+
+Synthetic validation: 1279 cycles; Se/PPV R 100.0/100.0, T 98.3/99.4, P 90.7/90.8 %
+Tilt-test cycles: 13918; T detected 98.5 %, P detected 78.7 %
+PR excluded: P not detected ['0027'], not detected at rest ['0012', '0013']
+Number of states (tilt test): 2-4, median 3
+State occupancy shift over full phases: 0.59 ± 0.27
+Null control, with T: effect 0.51 ± 0.30 vs null 0.15 ± 0.10, p = 2.10e-04, 15/20 subjects
+Null control, without T: effect 0.55 ± 0.30 vs null 0.15 ± 0.11, p = 2.61e-04, 15/20 subjects
+Null control, fixed window: effect 0.70 ± 0.28 vs null 0.10 ± 0.09, p = 1.91e-06, 19/20 subjects
+Null with the same time gap: effect 0.49 ± 0.29 vs null 0.17 ± 0.13, p = 1.43e-03, 15/20 subjects
+Fixed window: Spearman rho(|dHR|, effect) = 0.16, p = 0.51
+State stability: 0.71 -> 0.78, p = 0.030, increase in 13 subjects
+k-means: SOM 0.59 vs k-means 0.58, p = 0.21
+Reconstruction: vector->cycle 2.2 ± 0.6 %, cycle->centre 8.7 ± 1.1 %, compression 2818x
+R amplitude error: boundary at R -18.3 ± 5.0 %; boundary shifted by 40% RR -10.0 ± 5.4 % (RMS error 1.9 ± 0.8 %)
+NN editing: 140 of 12095 RR intervals excluded, max 11.4 % in one phase of one recording
+Robustness (6 harmonics, with T, 5 seeds): effect 0.46-0.51, null 0.15-0.15, subjects 15-15, p <= 2.0e-03
+Robustness (6 harmonics, without T, 5 seeds): effect 0.49-0.55, null 0.14-0.15, subjects 15-15, p <= 5.9e-04
+Robustness (20 harmonics, with T, 5 seeds): effect 0.40-0.50, null 0.13-0.15, subjects 12-16, p <= 9.9e-03
+Robustness (20 harmonics, without T, 5 seeds): effect 0.42-0.47, null 0.13-0.16, subjects 12-15, p <= 5.6e-03
+Robustness (null with the same time gap, 5 seeds): effect 0.45-0.58, null 0.17-0.18, subjects 13-16, p <= 4.9e-03
+Robustness (fixed window, 5 seeds): effect 0.56-0.70, null 0.09-0.10, subjects 16-19, p <= 2.9e-04
+Test database: distance same diagnosis 2.48, different 3.97, ratio 1.6

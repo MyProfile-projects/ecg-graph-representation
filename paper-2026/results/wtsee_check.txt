@@ -1,0 +1,23 @@
+0011  WTSEE auto-lead=ECG3   main= 716  WTSEE(II)= 716  matched= 716  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0012  WTSEE auto-lead=ECG3   main= 598  WTSEE(II)= 598  matched= 598  only main=  0  only WTSEE=  0  |dt| median=2.0 ms, 95%=2.0 ms
+0013  WTSEE auto-lead=ECG3   main= 628  WTSEE(II)= 628  matched= 628  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=4.0 ms
+0014  WTSEE auto-lead=ECG3   main= 709  WTSEE(II)= 710  matched= 709  only main=  0  only WTSEE=  1  |dt| median=0.0 ms, 95%=2.0 ms
+0015  WTSEE auto-lead=ECG3   main= 785  WTSEE(II)= 785  matched= 785  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0016  WTSEE auto-lead=ECG2   main= 940  WTSEE(II)= 941  matched= 940  only main=  0  only WTSEE=  1  |dt| median=0.0 ms, 95%=4.0 ms
+0017  WTSEE auto-lead=ECG3   main= 813  WTSEE(II)= 813  matched= 813  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0018  WTSEE auto-lead=ECG2   main= 635  WTSEE(II)= 635  matched= 635  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0019  WTSEE auto-lead=ECG2   main= 712  WTSEE(II)= 712  matched= 712  only main=  0  only WTSEE=  0  |dt| median=4.0 ms, 95%=6.0 ms
+0020  WTSEE auto-lead=ECG3   main= 674  WTSEE(II)= 674  matched= 674  only main=  0  only WTSEE=  0  |dt| median=2.0 ms, 95%=6.0 ms
+0021  WTSEE auto-lead=ECG3   main= 766  WTSEE(II)= 766  matched= 766  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0022  WTSEE auto-lead=ECG2   main= 632  WTSEE(II)= 632  matched= 632  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0023  WTSEE auto-lead=ECG3   main= 696  WTSEE(II)= 695  matched= 695  only main=  1  only WTSEE=  0  |dt| median=2.0 ms, 95%=4.0 ms
+0024  WTSEE auto-lead=ECG2   main= 603  WTSEE(II)= 603  matched= 603  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+0025  WTSEE auto-lead=ECG2   main= 642  WTSEE(II)= 642  matched= 642  only main=  0  only WTSEE=  0  |dt| median=2.0 ms, 95%=6.0 ms
+0026  WTSEE auto-lead=ECG    main= 706  WTSEE(II)= 679  matched= 678  only main= 28  only WTSEE=  1  |dt| median=36.0 ms, 95%=56.0 ms
+0027  WTSEE auto-lead=ECG3   main= 491  WTSEE(II)= 493  matched= 491  only main=  0  only WTSEE=  2  |dt| median=0.0 ms, 95%=2.0 ms
+0028  WTSEE auto-lead=ECG2   main= 702  WTSEE(II)= 702  matched= 702  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=4.0 ms
+0029  WTSEE auto-lead=ECG3   main= 800  WTSEE(II)= 800  matched= 800  only main=  0  only WTSEE=  0  |dt| median=2.0 ms, 95%=4.0 ms
+0030  WTSEE auto-lead=ECG2   main= 670  WTSEE(II)= 670  matched= 670  only main=  0  only WTSEE=  0  |dt| median=0.0 ms, 95%=2.0 ms
+
+TOTAL {'n_main': 13918, 'n_wtsee': 13894, 'TP': 13889, 'only_main': 29, 'only_wtsee': 5}
+agreement: 99.79% of main detections confirmed by WTSEE; 99.96% of WTSEE detections confirmed by main

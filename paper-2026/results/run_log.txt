@@ -1,0 +1,366 @@
+
+>>> build_all.py --data /home/claude/data/tilt --out /tmp/rt3/res/base --roh /home/claude/data/roh
+Tilt-test recordings: 20
+ROHMINE recordings: 4 of 4
+
+[1/6] Validation on synthetic ECG
+
+[2/6] Annotation of the tilt-test recordings
+  0011: R=716, P=421, T=716
+  0012: R=598, P=296, T=598
+  0013: R=628, P=16, T=628
+  0014: R=709, P=627, T=709
+  0015: R=785, P=782, T=784
+  0016: R=940, P=938, T=940
+  0017: R=813, P=690, T=813
+  0018: R=635, P=426, T=635
+  0019: R=712, P=712, T=711
+  0020: R=674, P=430, T=673
+  0021: R=766, P=694, T=766
+  0022: R=632, P=163, T=632
+  0023: R=696, P=650, T=694
+  0024: R=603, P=600, T=603
+  0025: R=642, P=634, T=642
+  0026: R=706, P=706, T=705
+  0027: R=491, P=10, T=491
+  0028: R=702, P=702, T=502
+  0029: R=800, P=795, T=800
+  0030: R=670, P=667, T=669
+
+[3/6] Phase graphs and within-phase null control
+    full   : effect 0.51 ± 0.30 vs null 0.15 ± 0.10, p = 2.1e-04, 15/20 subjects
+    noT    : effect 0.55 ± 0.30 vs null 0.15 ± 0.11, p = 2.6e-04, 15/20 subjects
+    window : effect 0.70 ± 0.28 vs null 0.10 ± 0.09, p = 1.9e-06, 19/20 subjects
+    gapped : effect 0.49 ± 0.29 vs null 0.17 ± 0.13, p = 1.4e-03, 15/20 subjects
+    fixed window: Spearman rho(|dHR|, effect) = 0.16 (p = 0.51)
+    robustness over 5 seeds ...
+      6 harmonics, with T            effect 0.46-0.51, null 0.15-0.15, subjects 15-15, p <= 2.0e-03
+      6 harmonics, without T         effect 0.49-0.55, null 0.14-0.15, subjects 15-15, p <= 5.9e-04
+      20 harmonics, with T           effect 0.40-0.50, null 0.13-0.15, subjects 12-16, p <= 9.9e-03
+      20 harmonics, without T        effect 0.42-0.47, null 0.13-0.16, subjects 12-15, p <= 5.6e-03
+      null with the same time gap    effect 0.45-0.58, null 0.17-0.18, subjects 13-16, p <= 4.9e-03
+      fixed window                   effect 0.56-0.70, null 0.09-0.10, subjects 16-19, p <= 2.9e-04
+
+[4/6] Comparison with k-means
+
+[5/6] Inverse transform
+  0011: vector->cycle 1.65%, cycle->centre 8.1%, compression 1892x
+  0012: vector->cycle 3.58%, cycle->centre 8.0%, compression 1844x
+  0013: vector->cycle 3.16%, cycle->centre 9.6%, compression 2937x
+  0014: vector->cycle 2.08%, cycle->centre 8.9%, compression 1503x
+  0015: vector->cycle 1.94%, cycle->centre 9.7%, compression 1994x
+  0016: vector->cycle 1.73%, cycle->centre 9.1%, compression 3297x
+  0017: vector->cycle 1.63%, cycle->centre 7.0%, compression 2956x
+  0018: vector->cycle 1.74%, cycle->centre 7.1%, compression 2792x
+  0019: vector->cycle 2.09%, cycle->centre 9.2%, compression 2843x
+  0020: vector->cycle 2.71%, cycle->centre 9.4%, compression 1987x
+  0021: vector->cycle 1.70%, cycle->centre 7.5%, compression 5969x
+  0022: vector->cycle 2.40%, cycle->centre 8.3%, compression 1378x
+  0023: vector->cycle 2.07%, cycle->centre 10.9%, compression 6179x
+  0024: vector->cycle 2.81%, cycle->centre 9.5%, compression 2989x
+  0025: vector->cycle 2.40%, cycle->centre 9.5%, compression 2028x
+  0026: vector->cycle 1.85%, cycle->centre 9.0%, compression 2973x
+  0027: vector->cycle 2.87%, cycle->centre 8.4%, compression 1805x
+  0028: vector->cycle 2.11%, cycle->centre 10.0%, compression 2909x
+  0029: vector->cycle 1.59%, cycle->centre 7.0%, compression 1603x
+  0030: vector->cycle 2.46%, cycle->centre 6.9%, compression 2920x
+
+  TOTAL: 2.23±0.56% | 8.7±1.1% | compression 2818x
+
+[6/6] Test-database recordings
+
+Figures (PDF at true print size + PNG for Word):
+    fig1.pdf
+    fig2.pdf
+    fig3.pdf
+    figS1.pdf
+    fig4.pdf
+    fig_pipeline.pdf
+    fig5.pdf
+    figS2.pdf
+
+NUMBERS OF THE PAPER (recomputed)
+
+Synthetic validation: 1279 cycles; Se/PPV R 100.0/100.0, T 98.3/99.4, P 90.7/90.8 %
+Tilt-test cycles: 13918; T detected 98.5 %, P detected 78.7 %
+PR excluded: P not detected ['0027'], not detected at rest ['0012', '0013']
+Number of states (tilt test): 2-4, median 3
+State occupancy shift over full phases: 0.59 ± 0.27
+Null control, with T: effect 0.51 ± 0.30 vs null 0.15 ± 0.10, p = 2.10e-04, 15/20 subjects
+Null control, without T: effect 0.55 ± 0.30 vs null 0.15 ± 0.11, p = 2.61e-04, 15/20 subjects
+Null control, fixed window: effect 0.70 ± 0.28 vs null 0.10 ± 0.09, p = 1.91e-06, 19/20 subjects
+Null with the same time gap: effect 0.49 ± 0.29 vs null 0.17 ± 0.13, p = 1.43e-03, 15/20 subjects
+Fixed window: Spearman rho(|dHR|, effect) = 0.16, p = 0.51
+State stability: 0.71 -> 0.78, p = 0.030, increase in 13 subjects
+k-means: SOM 0.59 vs k-means 0.58, p = 0.21
+Reconstruction: vector->cycle 2.2 ± 0.6 %, cycle->centre 8.7 ± 1.1 %, compression 2818x
+R amplitude error: boundary at R -18.3 ± 5.0 %; boundary shifted by 40% RR -10.0 ± 5.4 % (RMS error 1.9 ± 0.8 %)
+NN editing: 140 of 12095 RR intervals excluded, max 11.4 % in one phase of one recording
+Robustness (6 harmonics, with T, 5 seeds): effect 0.46-0.51, null 0.15-0.15, subjects 15-15, p <= 2.0e-03
+Robustness (6 harmonics, without T, 5 seeds): effect 0.49-0.55, null 0.14-0.15, subjects 15-15, p <= 5.9e-04
+Robustness (20 harmonics, with T, 5 seeds): effect 0.40-0.50, null 0.13-0.15, subjects 12-16, p <= 9.9e-03
+Robustness (20 harmonics, without T, 5 seeds): effect 0.42-0.47, null 0.13-0.16, subjects 12-15, p <= 5.6e-03
+Robustness (null with the same time gap, 5 seeds): effect 0.45-0.58, null 0.17-0.18, subjects 13-16, p <= 4.9e-03
+Robustness (fixed window, 5 seeds): effect 0.56-0.70, null 0.09-0.10, subjects 16-19, p <= 2.9e-04
+Test database: distance same diagnosis 2.48, different 3.97, ratio 1.6
+
+Done in 160 s. Results: /tmp/rt3/res/base
+
+>>> paper_analyses.py --data /home/claude/data/tilt --out /tmp/rt3/res/extra --only AH
+cycle tables: 11799 cycles, 3 s
+/home/claude/repo_v2/ecg-graph-representation-update/paper-2026/code/compare_methods.py:146: RuntimeWarning: Mean of empty slice
+  feats['wave_features'] = np.array([[np.nanmean([rows[i][k] for i in np.where(m)[0]])
+
+A. 30 s windows, all:
+   graph              AUC 0.90 [0.68-0.97] n=20  p=0.012946026127481566
+   graph_noT          AUC 0.88 [0.65-1.00] n=20  p=0.0027032556771871335
+   graph_window       AUC 0.99 [0.86-1.00] n=20  p=None
+   graph_transitions  AUC 0.90 [0.70-0.96] n=20  p=0.017378363446698287
+   hrv                AUC 0.76 [0.68-0.86] n=19  p=0.002852521233431342
+   hr_only            AUC 0.82 [0.70-0.92] n=20  p=0.0042209625244140625
+   symbolic_rr        AUC 0.66 [0.59-0.81] n=20  p=3.62396240234375e-05
+   template           AUC 0.99 [0.96-1.00] n=20  p=0.09953968814740126
+   wave_features      AUC 0.95 [0.90-0.99] n=20  p=0.831310207979425
+
+A. 30 s windows, hr_matched:
+   graph              AUC 0.73 [0.52-0.91] n=14  p=0.03924327615032667
+   graph_noT          AUC 0.77 [0.53-0.89] n=14  p=0.0280561241492436
+   graph_window       AUC 0.99 [0.83-1.00] n=14  p=None
+   graph_transitions  AUC 0.74 [0.58-0.93] n=14  p=0.046399461870904636
+   hrv                AUC 0.60 [0.47-0.76] n=13  p=0.00244140625
+   hr_only            AUC 0.51 [0.43-0.60] n=14  p=0.0006103515625
+   symbolic_rr        AUC 0.64 [0.58-0.69] n=14  p=0.0006103515625
+   template           AUC 1.00 [0.98-1.00] n=14  p=0.028401837044201694
+   wave_features      AUC 0.98 [0.96-1.00] n=14  p=0.5829195472688132
+
+A. 30 s windows, gap_matched:
+   graph              AUC 0.78 [0.53-0.96] n=20  p=0.014772349168537114
+   graph_noT          AUC 0.76 [0.55-0.99] n=20  p=0.0064064902221673695
+   graph_window       AUC 0.97 [0.77-1.00] n=20  p=None
+   graph_transitions  AUC 0.76 [0.56-0.95] n=20  p=0.014772349168537114
+   hrv                AUC 0.68 [0.56-0.76] n=19  p=0.0018466307707454858
+   hr_only            AUC 0.68 [0.61-0.86] n=20  p=0.0007076263427734375
+   symbolic_rr        AUC 0.63 [0.52-0.76] n=20  p=8.20159912109375e-05
+   template           AUC 0.96 [0.92-1.00] n=20  p=0.09619703646278294
+   wave_features      AUC 0.94 [0.86-0.97] n=20  p=0.7173808884143212
+
+A. 60 s windows, all:
+   graph              AUC 0.94 [0.67-1.00] n=20  p=0.003251806125512235
+   graph_noT          AUC 0.91 [0.68-1.00] n=20  p=0.003251806125512235
+   graph_window       AUC 1.00 [0.97-1.00] n=20  p=None
+   graph_transitions  AUC 0.94 [0.68-1.00] n=20  p=0.0037017494066892425
+   hrv                AUC 0.77 [0.70-0.93] n=20  p=0.00031528714996725615
+   hr_only            AUC 0.84 [0.72-0.95] n=20  p=0.0005301001326941151
+   symbolic_rr        AUC 0.80 [0.66-0.86] n=20  p=0.00029049635940039644
+   template           AUC 1.00 [0.95-1.00] n=20  p=0.6778684441068372
+   wave_features      AUC 0.96 [0.93-1.00] n=20  p=0.32006017527077124
+
+A. 60 s windows, hr_matched:
+   graph              AUC 0.71 [0.56-0.99] n=11  p=0.0078125
+   graph_noT          AUC 0.75 [0.58-0.93] n=11  p=0.0078125
+   graph_window       AUC 1.00 [0.97-1.00] n=11  p=None
+   graph_transitions  AUC 0.75 [0.61-1.00] n=11  p=0.015625
+   hrv                AUC 0.72 [0.55-0.80] n=11  p=0.005859375
+   hr_only            AUC 0.54 [0.42-0.63] n=11  p=0.0009765625
+   symbolic_rr        AUC 0.69 [0.57-0.78] n=11  p=0.0009765625
+   template           AUC 1.00 [0.97-1.00] n=11  p=0.5
+   wave_features      AUC 1.00 [0.97-1.00] n=11  p=1.0
+
+A. 60 s windows, gap_matched:
+   graph              AUC 0.92 [0.49-1.00] n=20  p=0.01240108578708306
+   graph_noT          AUC 0.83 [0.54-1.00] n=20  p=0.01274793186558854
+   graph_window       AUC 1.00 [0.83-1.00] n=20  p=None
+   graph_transitions  AUC 0.92 [0.58-1.00] n=20  p=0.024744672046398936
+   hrv                AUC 0.72 [0.50-0.83] n=20  p=0.00038955454845732173
+   hr_only            AUC 0.81 [0.44-0.96] n=20  p=0.0009506753746210517
+   symbolic_rr        AUC 0.72 [0.56-0.86] n=20  p=0.002431302858065599
+   template           AUC 1.00 [0.86-1.00] n=20  p=0.9160510722818964
+   wave_features      AUC 0.92 [0.78-1.00] n=20  p=0.24681015326181155
+H. heart rate: {'rest_min': 47.46835443037975, 'rest_max': 89.28571428571428, 'rest_median': 62.43827641769323, 'increase': 19, 'n': 20}
+done in 21 s
+
+>>> paper_analyses.py --data /home/claude/data/tilt --out /tmp/rt3/res/extra --only CK
+cycle tables: 11799 cycles, 3 s
+
+C. window                       effect 0.70±0.28 null 0.10±0.09 19/20 p=1.9e-06 states [2, 2.0, 3] | seeds wins [18, 16, 19, 19, 16]
+
+C. window_gapped                effect 0.65±0.33 null 0.11±0.11 18/20 p=1.6e-04 states [1, 2.0, 4] | seeds wins [18, 16, 18, 18, 16]
+
+C. window_normalised            effect 0.65±0.30 null 0.12±0.11 17/20 p=1.6e-04 states [1, 2.0, 3] | seeds wins [16, 17, 17, 17, 15]
+
+C. window_normalised_gapped     effect 0.61±0.35 null 0.13±0.13 15/20 p=4.6e-04 states [1, 2.0, 3] | seeds wins [17, 14, 17, 15, 16]
+K. k-means K_as_SOM  : effect 0.59 null 0.10 17/20 p=2.7e-05
+K. k-means K=2       : effect 0.59 null 0.07 17/20 p=2.7e-05
+K. k-means K=3       : effect 0.80 null 0.13 19/20 p=1.9e-06
+K. k-means K=4       : effect 0.84 null 0.16 20/20 p=1.9e-06
+done in 81 s
+
+>>> paper_analyses.py --data /home/claude/data/tilt --out /tmp/rt3/res/extra --only DR
+cycle tables: 11799 cycles, 3 s
+D. N=20 r_start=0.2 merge=0.12 min=15: effect 0.93 null 0.31 19/20 p=1.9e-06 states [4, 9.5, 17] one-state 0
+D. N=20 r_start=0.2 merge=0.18 min=15: effect 0.93 null 0.31 19/20 p=1.9e-06 states [4, 9.5, 17] one-state 0
+D. N=20 r_start=0.2 merge=0.24 min=15: effect 0.93 null 0.31 19/20 p=1.9e-06 states [4, 9.5, 17] one-state 0
+D. N=20 r_start=0.3 merge=0.12 min=15: effect 0.59 null 0.10 16/20 p=2.9e-04 states [1, 2.0, 3] one-state 3
+D. N=20 r_start=0.3 merge=0.18 min=15: effect 0.59 null 0.10 16/20 p=2.9e-04 states [1, 2.0, 3] one-state 3
+D. N=20 r_start=0.3 merge=0.24 min=15: effect 0.59 null 0.10 16/20 p=2.9e-04 states [1, 2.0, 3] one-state 3
+/usr/local/lib/python3.13/site-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+D. N=20 r_start=0.45 merge=0.12 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=20 r_start=0.45 merge=0.18 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=20 r_start=0.45 merge=0.24 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=30 r_start=0.2 merge=0.12 min=15: effect 0.95 null 0.31 20/20 p=1.9e-06 states [4, 11.0, 19] one-state 0
+D. N=30 r_start=0.2 merge=0.18 min=15: effect 0.95 null 0.31 20/20 p=1.9e-06 states [4, 11.0, 19] one-state 0
+D. N=30 r_start=0.2 merge=0.24 min=15: effect 0.95 null 0.31 20/20 p=1.9e-06 states [4, 11.0, 19] one-state 0
+D. N=30 r_start=0.3 merge=0.12 min=15: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=30 r_start=0.3 merge=0.18 min=15: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=30 r_start=0.3 merge=0.24 min=15: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=30 r_start=0.45 merge=0.12 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=30 r_start=0.45 merge=0.18 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=30 r_start=0.45 merge=0.24 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=40 r_start=0.2 merge=0.12 min=15: effect 0.95 null 0.33 20/20 p=1.9e-06 states [4, 11.5, 18] one-state 0
+D. N=40 r_start=0.2 merge=0.18 min=15: effect 0.95 null 0.33 20/20 p=1.9e-06 states [4, 11.5, 18] one-state 0
+D. N=40 r_start=0.2 merge=0.24 min=15: effect 0.95 null 0.33 20/20 p=1.9e-06 states [4, 11.5, 18] one-state 0
+D. N=40 r_start=0.3 merge=0.12 min=15: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=40 r_start=0.3 merge=0.18 min=15: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=40 r_start=0.3 merge=0.24 min=15: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=40 r_start=0.45 merge=0.12 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=40 r_start=0.45 merge=0.18 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=40 r_start=0.45 merge=0.24 min=15: effect 0.00 null 0.00 0/20 p=nan states [1, 1.0, 1] one-state 20
+D. N=30 r_start=0.1 merge=0.18 min=15: effect 0.95 null 0.38 20/20 p=1.9e-06 states [11, 17.0, 23] one-state 0
+D. N=30 r_start=0.15 merge=0.18 min=15: effect 0.95 null 0.37 20/20 p=1.9e-06 states [11, 17.0, 22] one-state 0
+D. N=30 r_start=0.25 merge=0.18 min=15: effect 0.85 null 0.16 20/20 p=1.9e-06 states [2, 4.0, 6] one-state 0
+D. N=30 r_start=0.35 merge=0.18 min=15: effect 0.29 null 0.03 7/20 p=1.8e-02 states [1, 1.0, 2] one-state 13
+D. N=30 r_start=0.4 merge=0.18 min=15: effect 0.10 null 0.00 2/20 p=1.8e-01 states [1, 1.0, 2] one-state 18
+D. N=30 r_start=0.3 merge=0.18 min=10: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+D. N=30 r_start=0.3 merge=0.18 min=25: effect 0.70 null 0.10 19/20 p=1.9e-06 states [2, 2.0, 3] one-state 0
+R. reconstruction from fixed-window states: error 8.8 ± 1.2 %, compression 2868x, states [1, 3]
+done in 155 s
+
+>>> paper_analyses.py --data /home/claude/data/tilt --out /tmp/rt3/res/extra --only E
+cycle tables: 11799 cycles, 3 s
+
+E. seed 0: states [2, 3, 4, 2, 5, 3, 3, 4, 4, 4, 3, 3, 4, 4, 3, 4, 3, 3, 4, 3]
+   graph_centre_distance 0.05: 0.94 [0.74-1.00]  0.1: 1.00 [0.90-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   graph_novel_fraction 0.05: 0.83 [0.71-0.89]  0.1: 0.98 [0.83-0.99]  0.2: 1.00 [0.97-1.00]  0.3: 1.00 [0.99-1.00]
+   nearest_ref        0.05: 0.99 [0.87-1.00]  0.1: 1.00 [0.98-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   outlier_fraction   0.05: 0.84 [0.76-0.91]  0.1: 0.99 [0.89-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   beat_to_template   0.05: 0.91 [0.73-0.99]  0.1: 0.99 [0.85-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   template_mean      0.05: 0.53 [0.31-0.66]  0.1: 0.62 [0.31-0.92]  0.2: 0.95 [0.73-1.00]  0.3: 1.00 [0.98-1.00]
+   template_median    0.05: 0.49 [0.42-0.59]  0.1: 0.51 [0.46-0.68]  0.2: 0.59 [0.42-0.90]  0.3: 0.81 [0.69-0.97]
+   energy_distance    0.05: 0.48 [0.33-0.65]  0.1: 0.53 [0.35-0.84]  0.2: 0.91 [0.67-1.00]  0.3: 1.00 [0.97-1.00]
+   hr                 0.05: 0.54 [0.39-0.63]  0.1: 0.67 [0.32-0.79]  0.2: 0.79 [0.24-0.96]  0.3: 0.92 [0.14-1.00]
+
+E. seed 1: states [3, 3, 3, 5, 4, 4, 3, 4, 5, 4, 3, 3, 3, 3, 3, 4, 2, 2, 4, 4]
+   graph_centre_distance 0.05: 0.95 [0.78-1.00]  0.1: 1.00 [0.93-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   graph_novel_fraction 0.05: 0.81 [0.70-0.90]  0.1: 0.96 [0.83-0.99]  0.2: 1.00 [0.98-1.00]  0.3: 1.00 [1.00-1.00]
+   nearest_ref        0.05: 0.99 [0.87-1.00]  0.1: 1.00 [0.98-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   outlier_fraction   0.05: 0.84 [0.76-0.91]  0.1: 0.99 [0.89-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   beat_to_template   0.05: 0.91 [0.73-0.99]  0.1: 0.99 [0.85-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   template_mean      0.05: 0.53 [0.31-0.66]  0.1: 0.62 [0.31-0.92]  0.2: 0.95 [0.73-1.00]  0.3: 1.00 [0.98-1.00]
+   template_median    0.05: 0.49 [0.42-0.59]  0.1: 0.51 [0.46-0.68]  0.2: 0.59 [0.42-0.90]  0.3: 0.81 [0.69-0.97]
+   energy_distance    0.05: 0.48 [0.33-0.65]  0.1: 0.53 [0.35-0.84]  0.2: 0.91 [0.67-1.00]  0.3: 1.00 [0.97-1.00]
+   hr                 0.05: 0.54 [0.39-0.63]  0.1: 0.67 [0.32-0.79]  0.2: 0.79 [0.24-0.96]  0.3: 0.92 [0.14-1.00]
+
+E. seed 7: states [2, 4, 3, 4, 5, 3, 2, 3, 5, 4, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3]
+   graph_centre_distance 0.05: 0.94 [0.75-1.00]  0.1: 1.00 [0.90-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   graph_novel_fraction 0.05: 0.84 [0.70-0.90]  0.1: 0.97 [0.83-0.99]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [0.99-1.00]
+   nearest_ref        0.05: 0.99 [0.87-1.00]  0.1: 1.00 [0.98-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   outlier_fraction   0.05: 0.84 [0.76-0.91]  0.1: 0.99 [0.89-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   beat_to_template   0.05: 0.91 [0.73-0.99]  0.1: 0.99 [0.85-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   template_mean      0.05: 0.53 [0.31-0.66]  0.1: 0.62 [0.31-0.92]  0.2: 0.95 [0.73-1.00]  0.3: 1.00 [0.98-1.00]
+   template_median    0.05: 0.49 [0.42-0.59]  0.1: 0.51 [0.46-0.68]  0.2: 0.59 [0.42-0.90]  0.3: 0.81 [0.69-0.97]
+   energy_distance    0.05: 0.48 [0.33-0.65]  0.1: 0.53 [0.35-0.84]  0.2: 0.91 [0.67-1.00]  0.3: 1.00 [0.97-1.00]
+   hr                 0.05: 0.54 [0.39-0.63]  0.1: 0.67 [0.32-0.79]  0.2: 0.79 [0.24-0.96]  0.3: 0.92 [0.14-1.00]
+
+E. seed 42: states [3, 3, 3, 3, 5, 3, 4, 3, 5, 4, 4, 4, 3, 4, 3, 4, 1, 3, 4, 4]
+   graph_centre_distance 0.05: 0.95 [0.78-1.00]  0.1: 1.00 [0.92-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   graph_novel_fraction 0.05: 0.81 [0.72-0.92]  0.1: 0.98 [0.82-1.00]  0.2: 1.00 [0.97-1.00]  0.3: 1.00 [1.00-1.00]
+   nearest_ref        0.05: 0.99 [0.87-1.00]  0.1: 1.00 [0.98-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   outlier_fraction   0.05: 0.84 [0.76-0.91]  0.1: 0.99 [0.89-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   beat_to_template   0.05: 0.91 [0.73-0.99]  0.1: 0.99 [0.85-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   template_mean      0.05: 0.53 [0.31-0.66]  0.1: 0.62 [0.31-0.92]  0.2: 0.95 [0.73-1.00]  0.3: 1.00 [0.98-1.00]
+   template_median    0.05: 0.49 [0.42-0.59]  0.1: 0.51 [0.46-0.68]  0.2: 0.59 [0.42-0.90]  0.3: 0.81 [0.69-0.97]
+   energy_distance    0.05: 0.48 [0.33-0.65]  0.1: 0.53 [0.35-0.84]  0.2: 0.91 [0.67-1.00]  0.3: 1.00 [0.97-1.00]
+   hr                 0.05: 0.54 [0.39-0.63]  0.1: 0.67 [0.32-0.79]  0.2: 0.79 [0.24-0.96]  0.3: 0.92 [0.14-1.00]
+
+E. seed 123: states [4, 2, 3, 3, 3, 3, 3, 4, 3, 4, 4, 4, 3, 3, 2, 3, 3, 2, 3, 3]
+   graph_centre_distance 0.05: 0.96 [0.78-1.00]  0.1: 1.00 [0.92-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   graph_novel_fraction 0.05: 0.86 [0.72-0.93]  0.1: 0.98 [0.89-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   nearest_ref        0.05: 0.99 [0.87-1.00]  0.1: 1.00 [0.98-1.00]  0.2: 1.00 [1.00-1.00]  0.3: 1.00 [1.00-1.00]
+   outlier_fraction   0.05: 0.84 [0.76-0.91]  0.1: 0.99 [0.89-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   beat_to_template   0.05: 0.91 [0.73-0.99]  0.1: 0.99 [0.85-1.00]  0.2: 1.00 [0.99-1.00]  0.3: 1.00 [1.00-1.00]
+   template_mean      0.05: 0.53 [0.31-0.66]  0.1: 0.62 [0.31-0.92]  0.2: 0.95 [0.73-1.00]  0.3: 1.00 [0.98-1.00]
+   template_median    0.05: 0.49 [0.42-0.59]  0.1: 0.51 [0.46-0.68]  0.2: 0.59 [0.42-0.90]  0.3: 0.81 [0.69-0.97]
+   energy_distance    0.05: 0.48 [0.33-0.65]  0.1: 0.53 [0.35-0.84]  0.2: 0.91 [0.67-1.00]  0.3: 1.00 [0.97-1.00]
+   hr                 0.05: 0.54 [0.39-0.63]  0.1: 0.67 [0.32-0.79]  0.2: 0.79 [0.24-0.96]  0.3: 0.92 [0.14-1.00]
+done in 83 s
+
+>>> figures_revised.py --data /home/claude/data/tilt --extra /tmp/rt3/res/extra --out /tmp/rt3/res/revised
+0 {'states': [2, 2.0, 3], 'one_state': 0, 'D': [0.8108254824571537, 0.19230870370001082], 'stability': [0.8138815016403813, 0.8490034077698843, 0.9358520318812181, 8]}
+1 {'states': [1, 2.0, 3], 'one_state': 2, 'D': [0.7177777280786335, 0.3377961873511126], 'stability': [0.8164627724658778, 0.8458444638032333, 0.8446284810712963, 8]}
+7 {'states': [1, 2.0, 3], 'one_state': 1, 'D': [0.7310550995804711, 0.31525581867474006], 'stability': [0.8363210803264194, 0.8584960171819148, 0.4939012303138084, 6]}
+42 {'states': [1, 2.0, 3], 'one_state': 1, 'D': [0.7874592986161107, 0.2586026935110566], 'stability': [0.8577606727558731, 0.8694042628001238, 0.33413808059574546, 7]}
+123 {'states': [1, 2.0, 3], 'one_state': 3, 'D': [0.7068023785520742, 0.35371211997943847], 'stability': [0.889180613389394, 0.8830912351543097, 0.23432097173768163, 5]}
+    fig3.pdf
+    fig6.pdf
+    fig7.pdf
+
+>>> mitdb_check.py --data /home/claude/mitdb/x/mit-bih-arrhythmia-database-1.0.0 --out /tmp/rt3/res/mitdb_results.csv
+100 MLII  beats  2273  TP  2273 FN    0 FP    0  Se 100.00  PPV 100.00
+101 MLII  beats  1865  TP  1864 FN    1 FP    3  Se  99.95  PPV  99.84
+102 V5    beats  2187  TP  2187 FN    0 FP    0  Se 100.00  PPV 100.00
+103 MLII  beats  2084  TP  2080 FN    4 FP    0  Se  99.81  PPV 100.00
+104 V5    beats  2229  TP  2196 FN   33 FP   10  Se  98.52  PPV  99.55
+105 MLII  beats  2572  TP  2562 FN   10 FP   38  Se  99.61  PPV  98.54
+106 MLII  beats  2027  TP  2012 FN   15 FP    1  Se  99.26  PPV  99.95
+107 MLII  beats  2137  TP  2133 FN    4 FP    1  Se  99.81  PPV  99.95
+108 MLII  beats  1763  TP  1754 FN    9 FP   14  Se  99.49  PPV  99.21
+109 MLII  beats  2532  TP  2527 FN    5 FP    0  Se  99.80  PPV 100.00
+111 MLII  beats  2124  TP  2123 FN    1 FP    0  Se  99.95  PPV 100.00
+112 MLII  beats  2539  TP  2539 FN    0 FP    0  Se 100.00  PPV 100.00
+113 MLII  beats  1795  TP  1795 FN    0 FP    0  Se 100.00  PPV 100.00
+114 V5    beats  1879  TP  1750 FN  129 FP    7  Se  93.13  PPV  99.60
+115 MLII  beats  1953  TP  1953 FN    0 FP    0  Se 100.00  PPV 100.00
+116 MLII  beats  2412  TP  2390 FN   22 FP    2  Se  99.09  PPV  99.92
+117 MLII  beats  1535  TP  1535 FN    0 FP    0  Se 100.00  PPV 100.00
+118 MLII  beats  2278  TP  2278 FN    0 FP    0  Se 100.00  PPV 100.00
+119 MLII  beats  1987  TP  1987 FN    0 FP    1  Se 100.00  PPV  99.95
+121 MLII  beats  1863  TP  1861 FN    2 FP    0  Se  99.89  PPV 100.00
+122 MLII  beats  2476  TP  2476 FN    0 FP    0  Se 100.00  PPV 100.00
+123 MLII  beats  1518  TP  1518 FN    0 FP    0  Se 100.00  PPV 100.00
+124 MLII  beats  1619  TP  1606 FN   13 FP    0  Se  99.20  PPV 100.00
+200 MLII  beats  2601  TP  2597 FN    4 FP    1  Se  99.85  PPV  99.96
+201 MLII  beats  1963  TP  1903 FN   60 FP    0  Se  96.94  PPV 100.00
+202 MLII  beats  2136  TP  2123 FN   13 FP    0  Se  99.39  PPV 100.00
+203 MLII  beats  2980  TP  2912 FN   68 FP   10  Se  97.72  PPV  99.66
+205 MLII  beats  2656  TP  2646 FN   10 FP    0  Se  99.62  PPV 100.00
+207 MLII  beats  1860  TP  1827 FN   33 FP  262  Se  98.23  PPV  87.46
+208 MLII  beats  2955  TP  2885 FN   70 FP    3  Se  97.63  PPV  99.90
+209 MLII  beats  3005  TP  3005 FN    0 FP    0  Se 100.00  PPV 100.00
+210 MLII  beats  2650  TP  2615 FN   35 FP    2  Se  98.68  PPV  99.92
+212 MLII  beats  2748  TP  2748 FN    0 FP    0  Se 100.00  PPV 100.00
+213 MLII  beats  3251  TP  3246 FN    5 FP    0  Se  99.85  PPV 100.00
+214 MLII  beats  2262  TP  2256 FN    6 FP    0  Se  99.73  PPV 100.00
+215 MLII  beats  3363  TP  3359 FN    4 FP    0  Se  99.88  PPV 100.00
+217 MLII  beats  2208  TP  2203 FN    5 FP    2  Se  99.77  PPV  99.91
+219 MLII  beats  2154  TP  2152 FN    2 FP    0  Se  99.91  PPV 100.00
+220 MLII  beats  2048  TP  2048 FN    0 FP    0  Se 100.00  PPV 100.00
+221 MLII  beats  2427  TP  2417 FN   10 FP    0  Se  99.59  PPV 100.00
+222 MLII  beats  2483  TP  2473 FN   10 FP    2  Se  99.60  PPV  99.92
+223 MLII  beats  2605  TP  2594 FN   11 FP    0  Se  99.58  PPV 100.00
+228 MLII  beats  2053  TP  1986 FN   67 FP    9  Se  96.74  PPV  99.55
+230 MLII  beats  2256  TP  2256 FN    0 FP    0  Se 100.00  PPV 100.00
+231 MLII  beats  1571  TP  1571 FN    0 FP    0  Se 100.00  PPV 100.00
+232 MLII  beats  1780  TP  1780 FN    0 FP    0  Se 100.00  PPV 100.00
+233 MLII  beats  3079  TP  3071 FN    8 FP    0  Se  99.74  PPV 100.00
+234 MLII  beats  2753  TP  2750 FN    3 FP    0  Se  99.89  PPV 100.00
+all 48 records: beats 109494, TP 108822, FN 672, FP 368, Se 99.39 %, PPV 99.66 %, F1 99.52 %
+44 non-paced records: beats 100733, TP 100103, FN 630, FP 355, Se 99.37 %, PPV 99.65 %, F1 99.51 %
+
+Done in 552 s. Results: /tmp/rt3/res
+  base/numbers.txt          numbers of Tables 1-3 and Sections 3.1-3.3, 3.6-3.7
+  extra/*.json              Tables 3-5, k-means, parameter grid, reconstruction, heart rate
+  wtsee_check.txt           agreement with the second R-peak detector
+  revised/revised_numbers.json  states and stability of the fixed-window graph
+  paper_figures/            Figures 1-5 and S1-S2 under their numbers in the paper
+EXIT 0
